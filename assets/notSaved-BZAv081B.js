@@ -1,0 +1,1 @@
+var e=e=>`${e} was NOT saved, because of a server or internet problem. Wait a few minutes, then try again. If it still fails, tell the developer.`,t=(t,n)=>{if(t?.error)throw t.error;if(!Array.isArray(t?.data)||t.data.length===0)throw Error(e(n));return t.data};export{e as n,t};
