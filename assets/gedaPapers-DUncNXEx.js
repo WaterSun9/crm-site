@@ -222,8 +222,7 @@ ${a}`]}},{id:`agreement`,title:`GEB Inter Connection Agreement`,docType:`geb_int
 <tr><td>1. ${H(``,55)}<br>(${H(``,52)})</td><td>1. ${H(``,55)}<br>(${H(``,52)})</td></tr>
 <tr><td>2. ${H(``,55)}<br>(${H(``,52)})</td><td>2. ${H(``,55)}<br>(${H(``,52)})</td></tr>
 </table>`]}},{id:`sitephotos`,title:`GEDA Site Installation Images`,docType:`geda_site_photos`,noHeader:!0,photos:!0,fields:[`capacity_kw`,`agency`,`consumer_no`,`building`,`address1`,`address2`,`village`,`taluka`,`district`,`geda_reg_no`],pages:(e,{photos:t={},logos:n={}}={})=>{let r=(e,n)=>{let r=t[e.docType];return r?`<div class="photo ${n}" data-photo="${z(e.docType)}" style="background-image:url('${z(r).replace(/&#39;/g,`%27`)}')"></div>`:`<div class="photo ${n}"><span>${z(e.name)}</span></div>`},i=(e,t,n)=>e?`<img class="${n}" src="${z(e)}" alt="${z(t)}">`:`<b>${z(t)}</b>`,a=e.agency&&e.agency===J(e,`agency`)?J(e,`agency_address`):``,o=[B(e,`agency`),z(a)].filter(Boolean).join(`, `),s=(e,t)=>`<td class="side"><b>${e}</b><br>${t}</td>`;return[`
-<div class="logos">${i(n.geda,`GEDA`,`geda-logo`)}${n.agency===null?``:i(n.agency,`WATERSUN`,`agency-logo`)}</div>
-<p class="photo-title">SITE INSTALLATION IMAGES FOR SOLAR ROOFTOP<br>SYSTEM ON GOVT. BUILDING</p>
+<div class="logos">${i(n.geda,`GEDA`,`geda-logo`)}<p class="photo-title">SITE INSTALLATION IMAGES FOR SOLAR<br>ROOFTOP SYSTEM ON GOVT. BUILDING</p>${n.agency===null?`<span></span>`:i(n.agency,`WATERSUN`,`agency-logo`)}</div>
 <table class="photohead">
 <tr class="r1"><td class="label">Project</td><td>Supply &amp; Installation of Grid Connected Solar PV Project on Government Building ${z(J(e,`project_year`))}</td>${s(`System Capacity`,e.capacity_kw?`${B(e,`capacity_kw`)} kW`:``)}</tr>
 <tr><td class="label">Name &amp; Address<br>of Installer</td><td>${o}</td>${s(`Consumer No.`,B(e,`consumer_no`))}</tr>
@@ -362,9 +361,9 @@ ol.alpha li { margin-bottom: 5pt; text-align: justify; }
 .witness td { width: 50%; vertical-align: top; padding: 4pt 4pt 10pt; border: 0; }
 .witness .signline { padding-top: 16mm; }
 .logos { display: flex; justify-content: space-between; align-items: center; margin: 0 0 3mm; }
-.logos .agency-logo { width: 65mm; }
-.logos .geda-logo { width: 25mm; }
-.photo-title { text-align: center; font-weight: bold; font-size: 12pt; margin: 0 0 3mm; }
+.logos .agency-logo { width: 52mm; }
+.logos .geda-logo { width: 19mm; }
+.photo-title { text-align: center; font-weight: bold; font-size: 12pt; line-height: 1.3; margin: 0; }
 .photohead { margin: 0 0 3mm; table-layout: fixed; }
 .photohead td { border: 1px solid #000; font-size: 7.5pt; line-height: 1.3; padding: 3pt 5pt; vertical-align: middle; height: 18mm; }
 .photohead .r1 td { height: 15mm; }
@@ -372,9 +371,15 @@ ol.alpha li { margin-bottom: 5pt; text-align: justify; }
 .photohead .label { width: 19%; font-weight: bold; }
 .photohead .side { width: 22%; }
 .photo-heading { text-align: center; font-weight: bold; font-size: 9pt; margin: 0 0 2mm; }
-/* As the client's file (2026-12-20): 3 photos stacked in a wide left column (59%), the inverter serial
-   photo tall and narrow on the right (41%) across all three rows; row heights 26 : 35 : 30 as in the file. 137mm so the page fits A4 with the logos, unshrunk. */
-.photos { display: grid; grid-template-columns: 59fr 41fr; grid-template-rows: 26fr 35fr 30fr; height: 137mm; border: 1px solid #000; }
+/* As the client's file (2026-12-20): 3 photos stacked in the left column, the inverter serial photo tall on the
+   right across all three rows; row heights 26 : 35 : 30 as in the file. Columns were 59 : 41 until 2026-12-26. */
+.photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 26fr 35fr 30fr; height: 196mm; border: 1px solid #000; }
+/* The client's "Plant photo (3).docx" (2026-12-26): title between the logos, Arial, small margins, big photos, so the
+   inverter serial number reads on paper. Columns are equal, not the file's 59 : 41: the left photos are limited by
+   their row height, so the extra width only helps the inverter label. */
+.page:has(.sitephotos) { padding: 6mm 8mm 4mm; }
+.sitephotos { font-family: Arial, Helvetica, sans-serif; }
+.page > .fit > div.sitephotos > .logos { margin-top: 0; }
 .photos .cell { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid #000; margin: -0.5px; }
 /* No caption over the photos (Sandeep, 2026-12-20: "Photo me jo wording likha he vo hata do"); a missing photo's box still names it. */
 .photos .cell .photo { margin: 1mm; }
