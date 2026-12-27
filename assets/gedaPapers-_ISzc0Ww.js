@@ -221,15 +221,17 @@ ${a}`]}},{id:`agreement`,title:`GEB Inter Connection Agreement`,docType:`geb_int
 <tr><td><b>WITNESSES</b></td><td><b>WITNESSES</b></td></tr>
 <tr><td>1. ${H(``,55)}<br>(${H(``,52)})</td><td>1. ${H(``,55)}<br>(${H(``,52)})</td></tr>
 <tr><td>2. ${H(``,55)}<br>(${H(``,52)})</td><td>2. ${H(``,55)}<br>(${H(``,52)})</td></tr>
-</table>`]}},{id:`sitephotos`,title:`GEDA Site Installation Images`,docType:`geda_site_photos`,noHeader:!0,photos:!0,fields:[`capacity_kw`,`agency`,`consumer_no`,`building`,`address1`,`address2`,`village`,`taluka`,`district`,`geda_reg_no`],pages:(e,{photos:t={},logos:n={}}={})=>{let r=(e,n)=>{let r=t[e.docType];return r?`<div class="photo ${n}" data-photo="${z(e.docType)}" style="background-image:url('${z(r).replace(/&#39;/g,`%27`)}')"></div>`:`<div class="photo ${n}"><span>${z(e.name)}</span></div>`},i=(e,t,n)=>e?`<img class="${n}" src="${z(e)}" alt="${z(t)}">`:`<b>${z(t)}</b>`,a=e.agency&&e.agency===J(e,`agency`)?J(e,`agency_address`):``,o=[B(e,`agency`),z(a)].filter(Boolean).join(`, `),s=(e,t)=>`<td class="side"><b>${e}</b><br>${t}</td>`;return[`
+</table>`]}},{id:`sitephotos`,title:`GEDA Site Installation Images`,docType:`geda_site_photos`,noHeader:!0,photos:!0,fields:[`capacity_kw`,`agency`,`consumer_no`,`building`,`address1`,`address2`,`village`,`taluka`,`district`,`geda_reg_no`],pages:(e,{photos:t={},logos:n={}}={})=>{let r=(e,n)=>{let r=t[e.docType];return r?`<div class="photo ${n}" data-photo="${z(e.docType)}" style="background-image:url('${z(r).replace(/&#39;/g,`%27`)}')"></div>`:`<div class="photo ${n}"><span>${z(e.name)}</span></div>`},i=(e,t,n)=>e?`<img class="${n}" src="${z(e)}" alt="${z(t)}">`:`<b>${z(t)}</b>`,a=e.agency&&e.agency===J(e,`agency`)?J(e,`agency_address`):``,o=[B(e,`agency`),z(a)].filter(Boolean).join(`, `),s=(e,t)=>`<td class="side"><b>${e}</b><br>${t}</td>`,[c,l,u,d]=x(),f=e=>e.map(e=>`<div class="cell ${e.place}">${r(e,`shot`)}</div>`).join(``),p=`
 <div class="logos">${i(n.geda,`GEDA`,`geda-logo`)}<p class="photo-title">SITE INSTALLATION IMAGES FOR SOLAR<br>ROOFTOP SYSTEM ON GOVT. BUILDING</p>${n.agency===null?`<span></span>`:i(n.agency,`WATERSUN`,`agency-logo`)}</div>
 <table class="photohead">
 <tr class="r1"><td class="label">Project</td><td>Supply &amp; Installation of Grid Connected Solar PV Project on Government Building ${z(J(e,`project_year`))}</td>${s(`System Capacity`,e.capacity_kw?`${B(e,`capacity_kw`)} kW`:``)}</tr>
 <tr><td class="label">Name &amp; Address<br>of Installer</td><td>${o}</td>${s(`Consumer No.`,B(e,`consumer_no`))}</tr>
 <tr><td class="label">Name &amp; Address<br>of Project Site</td><td>${B(e,`building`)}<br>${z(K(e))}</td>${s(`GEDA Reg. No.`,B(e,`geda_reg_no`))}</tr>
-</table>
+</table>`;return[`${p}
 <p class="photo-heading">INSTALLATION PHOTOGRAPHS</p>
-<div class="photos">${x().map(e=>`<div class="cell ${e.place}">${r(e,`shot`)}</div>`).join(``)}</div>`]}},{id:`undertaking`,title:`GEDA Undertaking (RE Policy-2023)`,docType:`geda_re_undertaking`,noHeader:!0,fields:[`owner_name`,`owner_designation`,`consumer_no`,`sanctioned_load`,`agreement_date`,`agreement_place`],pages:e=>{let t=/^(\d{4})-(\d{2})-(\d{2})/.exec(S(e.agreement_date)),n=[`January`,`February`,`March`,`April`,`May`,`June`,`July`,`August`,`September`,`October`,`November`,`December`],r=t?String(Number(t[3])):``,i=t&&n[Number(t[2])-1]||``,a=t?t[1]:``,o=`<u>&nbsp;${r?z(r):`&nbsp;`.repeat(6)}&nbsp;</u> day of <u>&nbsp;${i?z(i):`&nbsp;`.repeat(16)}&nbsp;</u> ${a?z(a):`&nbsp;`.repeat(8)}`,s=H(B(e,`owner_name`),60);return[`
+<div class="photos">${f([c,l,u])}</div>`,`${p}
+<p class="photo-heading">INVERTER SERIAL NUMBER</p>
+<div class="photos single">${f([d])}</div>`]}},{id:`undertaking`,title:`GEDA Undertaking (RE Policy-2023)`,docType:`geda_re_undertaking`,noHeader:!0,fields:[`owner_name`,`owner_designation`,`consumer_no`,`sanctioned_load`,`agreement_date`,`agreement_place`],pages:e=>{let t=/^(\d{4})-(\d{2})-(\d{2})/.exec(S(e.agreement_date)),n=[`January`,`February`,`March`,`April`,`May`,`June`,`July`,`August`,`September`,`October`,`November`,`December`],r=t?String(Number(t[3])):``,i=t&&n[Number(t[2])-1]||``,a=t?t[1]:``,o=`<u>&nbsp;${r?z(r):`&nbsp;`.repeat(6)}&nbsp;</u> day of <u>&nbsp;${i?z(i):`&nbsp;`.repeat(16)}&nbsp;</u> ${a?z(a):`&nbsp;`.repeat(8)}`,s=H(B(e,`owner_name`),60);return[`
 <div class="undertaking">
 <h1 class="plain-title">UNDERTAKING</h1>
 <div class="stamp-space"></div>
@@ -371,12 +373,11 @@ ol.alpha li { margin-bottom: 5pt; text-align: justify; }
 .photohead .label { width: 19%; font-weight: bold; }
 .photohead .side { width: 22%; }
 .photo-heading { text-align: center; font-weight: bold; font-size: 9pt; margin: 0 0 2mm; }
-/* As the client's file (2026-12-20): 3 photos stacked in the left column, the inverter serial photo tall on the
-   right across all three rows; row heights 26 : 35 : 30 as in the file. Columns were 59 : 41 until 2026-12-26. */
-.photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 26fr 35fr 30fr; height: 196mm; border: 1px solid #000; }
+/* Page 1 (2026-12-27): two photos stacked on the left, the third tall on the right. Page 2: the inverter serial alone. */
+.photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 196mm; border: 1px solid #000; }
+.photos.single { grid-template-columns: 1fr; grid-template-rows: 1fr; }
 /* The client's "Plant photo (3).docx" (2026-12-26): title between the logos, Arial, small margins, big photos, so the
-   inverter serial number reads on paper. Columns are equal, not the file's 59 : 41: the left photos are limited by
-   their row height, so the extra width only helps the inverter label. */
+   inverter serial number reads on paper. */
 .page:has(.sitephotos) { padding: 6mm 8mm 4mm; }
 .sitephotos { font-family: Arial, Helvetica, sans-serif; }
 .page > .fit > div.sitephotos > .logos { margin-top: 0; }
@@ -385,8 +386,8 @@ ol.alpha li { margin-bottom: 5pt; text-align: justify; }
 .photos .cell .photo { margin: 1mm; }
 .photos .p1 { grid-column: 1; grid-row: 1; }
 .photos .p2 { grid-column: 1; grid-row: 2; }
-.photos .p3 { grid-column: 1; grid-row: 3; }
-.photos .p4 { grid-column: 2; grid-row: 1 / span 3; }
+.photos .p3 { grid-column: 2; grid-row: 1 / span 2; }
+.photos .p4 { grid-column: 1; grid-row: 1; }
 /* The whole photo, never cut (client, 2026-12-23: the LA and plant photos were cut). Was cover, 2026-12-20. */
 .photo { flex: 1; overflow: hidden; background: #fff no-repeat center / contain; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; margin: 0 1mm 1mm; }
 .quarterly { font-size: 10pt; line-height: 1.25; }
